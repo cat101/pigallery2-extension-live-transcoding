@@ -158,7 +158,8 @@ test.describe('live transcoding', () => {
   });
 
   test('a file outside the gallery and an unknown file name answer 404', async ({page}) => {
-    expect((await page.request.get(`${EXT_API}/hls/..%2F..%2Fetc%2Fpasswd/playlist.m3u8`)).status()).toBe(404);
+    // refused either way: the app's mediaMiddleware answers 400 like its own media urls, the fallback 404
+    expect([400, 404]).toContain((await page.request.get(`${EXT_API}/hls/..%2F..%2Fetc%2Fpasswd/playlist.m3u8`)).status());
     expect((await page.request.get(`${EXT_API}/hls/video/missing.avi/playlist.m3u8`)).status()).toBe(404);
     expect((await page.request.get(`${EXT_API}/hls/video/reencode.avi/x.mp4`)).status()).toBe(404);
   });
