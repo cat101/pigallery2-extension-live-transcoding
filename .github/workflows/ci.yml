@@ -17,3 +17,18 @@ jobs:
       - run: npm test
         env:
           PIGALLERY2_ROOT: ${{ github.workspace }}/no-app
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - run: npm run e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-traces
+          path: e2e/run/playwright

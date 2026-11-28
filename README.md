@@ -72,6 +72,28 @@ Most specs use a fake FFmpeg. One runs the real one on a generated 0.3 s clip; i
 app's `ffmpeg-static` under `$PIGALLERY2_ROOT` (default `/app`, the Docker layout), then
 `FFMPEG_PATH`, then the `PATH`, the same order the app uses.
 
+### End to end
+
+```bash
+npx playwright install chrome   # once: the real Chrome, see below
+npm run e2e
+```
+
+Starts a throwaway PiGallery2 in Docker (`e2e/docker-compose.yml`, port `E2E_PORT`, default
+8099) with this folder mounted as its extension, builds synthetic test videos with the image's
+FFmpeg into `e2e/run/`, and drives the lightbox in Chrome: native formats never reach the
+extension, h264 in AVI and MPEG-TS is stream-copied, mpeg4 is re-encoded, the timeline grows
+while FFmpeg works, a second view comes from the cache, leaving stops the stream, and a disabled
+extension leaves the gallery's own error.
+
+- `PIGALLERY2_IMAGE` picks the build under test. The default is the stock release, which has
+  neither `mediaMiddleware` nor `ui.addScript`, so it tests the fallbacks; point it at a build
+  with the hooks to test those. `E2E_KEEP=1` leaves the container running.
+- It needs Chrome, not Playwright's Chromium: Chromium has no H.264/AAC decoders, so the
+  "plays natively" tests would fail for a reason that has nothing to do with the extension.
+- The test schedule never runs *Video Converting*. If it did, the videos would be converted,
+  the browser would play them, and every test would pass without reaching the extension.
+
 | File | What |
 |---|---|
 | `server.ts` | `init` / `cleanUp`: routes, the browser script |
@@ -79,6 +101,8 @@ app's `ffmpeg-static` under `$PIGALLERY2_ROOT` (default `/app`, the Docker layou
 | `src/ffmpeg.ts` | spawning ffmpeg / ffprobe, binary resolution |
 | `src/routes.ts` | the media access check (the app's hook, or the fallback) |
 | `client/client.js` | the browser side, plain JS, no build step |
+| `test/` | unit specs (mocha) |
+| `e2e/` | the end-to-end suite: Docker stack, synthetic media, Playwright specs |
 
 ## License
 

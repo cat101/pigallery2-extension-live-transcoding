@@ -1,0 +1,15 @@
+# A throwaway PiGallery2 with this extension mounted, for the e2e suite.
+# PIGALLERY2_IMAGE picks the build under test: the stock release by default
+# (no mediaMiddleware / ui.addScript there: the extension's fallbacks run).
+services:
+  pigallery2:
+    image: ${PIGALLERY2_IMAGE:-bpatrik/pigallery2:3.8.0}
+    container_name: ${E2E_CONTAINER:-pg2-live-transcoding-e2e}
+    volumes:
+      - ./run/config:/app/data/config
+      - ..:/app/data/config/extensions/live-transcoding:ro
+      - ./run/media:/app/data/images:ro
+      - ./run/tmp:/app/data/tmp
+      - ./run/db:/app/data/db
+    ports:
+      - ${E2E_PORT:-8099}:80

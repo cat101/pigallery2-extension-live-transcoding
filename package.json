@@ -13,6 +13,7 @@
     "pigallery2-extension-kit": "3.8.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@types/chai": "5.2.3",
     "@types/express": "5.0.6",
     "@types/mocha": "10.0.10",
@@ -24,6 +25,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "tsc && mocha --exit 'test/**/*.spec.js'"
+    "test": "tsc && mocha --exit 'test/**/*.spec.js'",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
   }
 }

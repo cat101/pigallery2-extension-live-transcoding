@@ -57,9 +57,11 @@
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {mediaPathOf: mediaPathOf, needsTranscoding: needsTranscoding, playlistUrl: playlistUrl};
   }
-  if (typeof document === 'undefined' || !document.currentScript) {
+  // once per page: ui.addScript and a hand-added loader in Custom HTML head may both load it
+  if (typeof document === 'undefined' || !document.currentScript || window.pigallery2LiveTranscoding) {
     return;
   }
+  window.pigallery2LiveTranscoding = true;
 
   var base = document.currentScript.src.replace(/client\.js([?#].*)?$/, '');
   var formats = (window.ServerInject && window.ServerInject.ConfigInject &&
