@@ -1,0 +1,29 @@
+{
+  "name": "pigallery2-extension-live-transcoding",
+  "version": "0.1.0",
+  "description": "PiGallery2 extension: plays videos the browser can not decode (RealMedia, AVI, WMV, ...) by transcoding them on demand to HLS, cached for the next view",
+  "license": "MIT",
+  "main": "server.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cat101/pigallery2-extension-live-transcoding.git"
+  },
+  "dependencies": {
+    "hls.js": "1.6.16",
+    "pigallery2-extension-kit": "3.8.0"
+  },
+  "devDependencies": {
+    "@types/chai": "5.2.3",
+    "@types/express": "5.0.6",
+    "@types/mocha": "10.0.10",
+    "@types/node": "26.6.6",
+    "chai": "6.3.0",
+    "express": "5.3.0",
+    "mocha": "12.0.3",
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && mocha --exit 'test/**/*.spec.js'"
+  }
+}

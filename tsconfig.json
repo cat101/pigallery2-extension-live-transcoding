@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "sourceMap": false,
+    "declaration": false,
+    "target": "ES2022",
+    // Node's module system: emits CommonJS (no "type": "module"), the app loads server.js with require()
+    "module": "nodenext",
+    "skipLibCheck": true,
+    "types": ["node", "mocha"],
+    "lib": ["ES2022", "dom"]
+  },
+  "include": ["server.ts", "src/**/*.ts", "test/**/*.ts"]
+}
